@@ -26,5 +26,6 @@ public class NodoLES {
     public void setSiguiente(NodoLES siguiente) {
         this.siguiente = siguiente;
     }
+    
 }
 

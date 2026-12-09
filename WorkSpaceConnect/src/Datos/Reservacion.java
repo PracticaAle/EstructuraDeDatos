@@ -11,15 +11,25 @@ public class Reservacion {
     private int horasReservadas;
     private double costoTotal;
     private int tarifaPorHora;
-    
+    private boolean pagada;
+
     public Reservacion() {
         this.idReservacion = "";
         this.idUsuario = "";
         this.codigoEspacio = "";
         this.fecha = "";
         this.horaInicio = "";
-        this.horaFin = "";  
+        this.horaFin = "";
         this.costoTotal = horasReservadas * tarifaPorHora;
+        this.pagada = false;
+    }
+
+    public boolean isPagada() {
+        return pagada;
+    }
+
+    public void setPagada(boolean pagada) {
+        this.pagada = pagada;
     }
 
     public String getIdReservacion() {

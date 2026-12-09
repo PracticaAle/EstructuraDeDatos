@@ -1,33 +1,38 @@
 package View;
 
+import Rutinas.RutinaLDC;
+import Rutinas.RutinaLES;
+import Rutinas.RutinaLSC;
 import javax.swing.JOptionPane;
+import Rutinas.RutinaABB;
+import Rutinas.RutinaFinanciera;
 
 /**
  *
  * @author Grupo 1
  */
-import Rutinas.RutinaColaAtencion;
-import Rutinas.RutinaLDC;
-import Rutinas.RutinaLES;
-import Rutinas.RutinaLSC;
-import Rutinas.RutinaPilaVIP;
-
 public class framePrincipal extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(framePrincipal.class.getName());
+
+    public static RutinaLES rutinaUsuarios = new RutinaLES();
+    public static RutinaLSC rutinaEspacios = new RutinaLSC();
+    public static RutinaLDC rutinaReservaciones = new RutinaLDC();
+    public static RutinaABB rutinaHistorial = new RutinaABB();
 
     private int salir;
     private frameSalasVIP ventanaVIP = new frameSalasVIP();
     private frameAtencion ventanaAtencion = new frameAtencion();
     private frameUsuarios ventanaUsuarios = new frameUsuarios();
     private frameEspacios ventanaEspacios = new frameEspacios();
+    private frameReservaciones ventanaReservaciones = new frameReservaciones();
+    private frameArbol vh;
 
     /**
      * Creates new form framePrincipal
      */
     public framePrincipal() {
         initComponents();
-        setExtendedState(MAXIMIZED_BOTH);
         setResizable(false);
         setTitle("Menu Principal");
     }
@@ -44,10 +49,14 @@ public class framePrincipal extends javax.swing.JFrame {
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
         btnSalasVIP = new javax.swing.JButton();
-        btnAtencion = new javax.swing.JButton();
+        btnReservaciones = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
+        btnAtencion1 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("WorkSpace Connect");
@@ -71,12 +80,12 @@ public class framePrincipal extends javax.swing.JFrame {
         btnSalasVIP.setFocusPainted(false);
         btnSalasVIP.addActionListener(this::btnSalasVIPActionPerformed);
 
-        btnAtencion.setBackground(new java.awt.Color(22, 163, 74));
-        btnAtencion.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnAtencion.setForeground(new java.awt.Color(255, 255, 255));
-        btnAtencion.setText("Atención al cliente (Cola)");
-        btnAtencion.setFocusPainted(false);
-        btnAtencion.addActionListener(this::btnAtencionActionPerformed);
+        btnReservaciones.setBackground(new java.awt.Color(22, 163, 74));
+        btnReservaciones.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnReservaciones.setForeground(new java.awt.Color(255, 255, 255));
+        btnReservaciones.setText("Reservaciones (Lista doble circular)");
+        btnReservaciones.setFocusPainted(false);
+        btnReservaciones.addActionListener(this::btnReservacionesActionPerformed);
 
         btnSalir.setBackground(new java.awt.Color(226, 232, 240));
         btnSalir.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -99,6 +108,31 @@ public class framePrincipal extends javax.swing.JFrame {
         jButton2.setText("Lista circular de espacios");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
+        btnAtencion1.setBackground(new java.awt.Color(22, 163, 74));
+        btnAtencion1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnAtencion1.setForeground(new java.awt.Color(255, 255, 255));
+        btnAtencion1.setText("Atención al cliente (Cola)");
+        btnAtencion1.setFocusPainted(false);
+        btnAtencion1.addActionListener(this::btnAtencion1ActionPerformed);
+
+        jButton3.setBackground(new java.awt.Color(37, 99, 235));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setText("Historial Reservaciones");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        jButton4.setBackground(new java.awt.Color(22, 163, 74));
+        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
+        jButton4.setText("Finanzas");
+        jButton4.addActionListener(this::jButton4ActionPerformed);
+
+        jButton5.setBackground(new java.awt.Color(37, 99, 235));
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
+        jButton5.setText("Reportes");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -107,13 +141,18 @@ public class framePrincipal extends javax.swing.JFrame {
             .addComponent(lblSubtitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(125, 125, 125)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSalasVIP, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAtencion, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(126, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addComponent(btnAtencion1, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addComponent(btnSalasVIP, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addComponent(btnReservaciones, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addComponent(btnSalir, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)))
+                .addContainerGap(192, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -121,17 +160,25 @@ public class framePrincipal extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblSubtitulo))
-                .addGap(50, 50, 50)
-                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnSalasVIP, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnAtencion, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAtencion1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
+                .addComponent(btnReservaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 135, Short.MAX_VALUE)
                 .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
+                .addGap(37, 37, 37))
         );
 
         pack();
@@ -142,9 +189,9 @@ public class framePrincipal extends javax.swing.JFrame {
         ventanaVIP.setVisible(true);
     }//GEN-LAST:event_btnSalasVIPActionPerformed
 
-    private void btnAtencionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtencionActionPerformed
-        ventanaAtencion.setVisible(true);
-    }//GEN-LAST:event_btnAtencionActionPerformed
+    private void btnReservacionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReservacionesActionPerformed
+        ventanaReservaciones.setVisible(true);
+    }//GEN-LAST:event_btnReservacionesActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
         salir = JOptionPane.showConfirmDialog(null, "¿Desea salir?", "Salir del sistema",
@@ -162,6 +209,25 @@ public class framePrincipal extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         ventanaEspacios.setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void btnAtencion1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtencion1ActionPerformed
+        ventanaAtencion.setVisible(true);
+    }//GEN-LAST:event_btnAtencion1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        vh = new frameArbol(rutinaReservaciones.getHistorial());
+        vh.setVisible(true);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        RutinaFinanciera financiera = new RutinaFinanciera();
+        financiera.mostrarMenu();
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        frameReportes ventanaReportes = new frameReportes();
+        ventanaReportes.setVisible(true);
+    }//GEN-LAST:event_jButton5ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -186,11 +252,15 @@ public class framePrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAtencion;
+    private javax.swing.JButton btnAtencion1;
+    private javax.swing.JButton btnReservaciones;
     private javax.swing.JButton btnSalasVIP;
     private javax.swing.JButton btnSalir;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTitulo;
     // End of variables declaration//GEN-END:variables

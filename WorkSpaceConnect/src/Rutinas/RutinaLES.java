@@ -19,6 +19,9 @@ public class RutinaLES {
             return false;
         }
     }
+        public NodoLES getInicio() {
+        return inicio;
+    }
 
     public void registrarUsuario() {
         Usuario u = new Usuario();

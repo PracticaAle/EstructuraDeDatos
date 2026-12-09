@@ -8,8 +8,8 @@ public class frameEspacios extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frameEspacios.class.getName());
 
-    private RutinaLSC rutinaEspacios = new RutinaLSC();
-    private RutinaLDC rutinaReservaciones = new RutinaLDC();
+    private RutinaLSC rutinaEspacios = framePrincipal.rutinaEspacios;
+    private RutinaLDC rutinaReservaciones = framePrincipal.rutinaReservaciones;
 
     public frameEspacios() {
         initComponents();

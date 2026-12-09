@@ -7,8 +7,9 @@ public class frameUsuarios extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frameUsuarios.class.getName());
 
-    private RutinaLES rutinaUsuarios = new RutinaLES();
-    private RutinaLDC rutinaReservaciones = new RutinaLDC();
+    
+    private RutinaLES rutinaUsuarios = framePrincipal.rutinaUsuarios;
+    private RutinaLDC rutinaReservaciones = framePrincipal.rutinaReservaciones;
 
     public frameUsuarios() {
         initComponents();

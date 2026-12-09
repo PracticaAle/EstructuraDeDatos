@@ -5,12 +5,13 @@ import Datos.Reservacion;
 public class NodoABB {
 
     private Reservacion elemento;
-    private NodoABB enlaceIzq;
-    private NodoABB enlaceDer;
+    private NodoABB izquierdo;
+    private NodoABB derecho;
 
     public NodoABB() {
-        this.enlaceIzq = null;
-        this.enlaceDer = null;
+        this.elemento = null;
+        this.izquierdo = null;
+        this.derecho = null;
     }
 
     public Reservacion getElemento() {
@@ -21,19 +22,20 @@ public class NodoABB {
         this.elemento = elemento;
     }
 
-    public NodoABB getEnlaceIzq() {
-        return enlaceIzq;
+    public NodoABB getIzquierdo() {
+        return izquierdo;
     }
 
-    public void setEnlaceIzq(NodoABB enlaceIzq) {
-        this.enlaceIzq = enlaceIzq;
+    public void setIzquierdo(NodoABB izquierdo) {
+        this.izquierdo = izquierdo;
     }
 
-    public NodoABB getEnlaceDer() {
-        return enlaceDer;
+    public NodoABB getDerecho() {
+        return derecho;
     }
 
-    public void setEnlaceDer(NodoABB enlaceDer) {
-        this.enlaceDer = enlaceDer;
+    public void setDerecho(NodoABB derecho) {
+        this.derecho = derecho;
     }
+
 }

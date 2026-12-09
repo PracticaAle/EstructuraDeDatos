@@ -22,6 +22,10 @@ public class RutinaLSC {
         }
     }
 
+    public NodoLSC getInicio() {
+        return inicio;
+    }
+
     public void registrarEspacio() {
         Espacio e = new Espacio();
         e.setCodigo(JOptionPane.showInputDialog("Digite el código del espacio:"));
